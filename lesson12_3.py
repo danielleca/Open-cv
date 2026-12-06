@@ -38,7 +38,7 @@ def grayscale():
     show_image(cv2.cvtColor(gray, cv2.COLOR_GRAY2BGR))
 
 def blur():
-    blurred = cv2.GaussianBlue(img, (15, 15), 0)
+    blurred = cv2.GaussianBlur(img, (15, 15), 0)
     show_image(blurred)
 
 def edge():
@@ -49,7 +49,7 @@ def cartoon():
     gray=cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
     gray = cv2.medianBlur(gray, 5)
 
-    edges = cv2.AdaptiveThreshold(
+    edges = cv2.adaptiveThreshold(
         gray, 255,
         cv2.ADAPTIVE_THRESH_MEAN_C,
         cv2.THRESH_BINARY,
